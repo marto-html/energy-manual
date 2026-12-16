@@ -1,183 +1,122 @@
 <!doctype html>
 <html lang="th">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Smart Energy Monitoring | คู่มือการใช้งาน</title>
-    <style>
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            font-family: system-ui, Tahoma, sans-serif;
-            background: #f0f5fa;
-            color: #183653;
-            line-height: 1.75
-        }
-
-        header,
-        footer {
-            background: #103553;
-            color: white;
-            padding: 20px;
-            text-align: center
-        }
-
-        header strong {
-            font-size: 20px
-        }
-
-        main {
-            max-width: 850px;
-            margin: auto;
-            padding: 20px
-        }
-
-        .hero {
-            background: #e0efff;
-            border-radius: 20px;
-            padding: 28px;
-            text-align: center;
-            margin-bottom: 24px
-        }
-
-        h1 {
-            font-size: 28px;
-            margin: 0
-        }
-
-        h2 {
-            font-size: 20px
-        }
-
-        details {
-            background: white;
-            border: 1px solid #d7e4f0;
-            border-radius: 12px;
-            margin: 12px 0;
-            padding: 16px 20px
-        }
-
-        summary {
-            cursor: pointer;
-            font-weight: 700;
-            color: #145b96
-        }
-
-        details p {
-            margin-bottom: 0
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse
-        }
-
-        td,
-        th {
-            padding: 8px;
-            border-bottom: 1px solid #ddd;
-            text-align: left
-        }
-
-        .warning {
-            background: #fff4d9;
-            padding: 14px;
-            border-radius: 10px
-        }
-
-        small {
-            color: #52677c
-        }
-
-        footer small {
-            color: #d5e7fa
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Energy Monitoring | คู่มือการใช้งาน (หน้าจำลอง)</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#f0f5fa;color:#183653;line-height:1.7}
+header,footer{background:#103553;color:#fff;padding:16px;text-align:center}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #d7e4f0;display:flex;justify-content:center;flex-wrap:wrap}
+nav a{padding:10px 14px;color:#145b96;text-decoration:none;font-weight:700}
+main{max-width:850px;margin:auto;padding:16px}
+section{scroll-margin-top:60px;margin-bottom:28px}
+h2{font-size:20px;margin:0 0 10px}
+.card,details{background:#fff;border:1px solid #d7e4f0;border-radius:12px;padding:14px 16px}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:#145b96}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;border:1px solid #145b96;background:#fff;color:#145b96;border-radius:20px;padding:4px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#145b96;color:#fff}
+#status{border-radius:12px;padding:12px 16px;font-weight:700;margin-bottom:12px}
+.ok{background:#dcf5e3;color:#14602f}.warn{background:#fff0c7;color:#7a5200}.bad{background:#fde0de;color:#9b1c14}.old{background:#e4e8ec;color:#44525f}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid .card{text-align:center;padding:10px}
+.grid .card.alert{border:2px solid #c62d22;background:#fff5f4}
+.big{font-size:28px;font-weight:700;display:block}
+.stale .grid{opacity:.45}
+.chat{background:#8cabd9;border-radius:16px;padding:14px;max-width:360px;margin:auto}
+.msg{background:#fff;border-radius:14px;padding:10px 14px;white-space:pre-line}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.menu a{background:#fff;border-radius:8px;padding:10px;text-align:center;color:#183653;text-decoration:none;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{padding:8px;border:1px solid #d7e4f0;text-align:left;vertical-align:top}
+.fill{background:#fff0c7;border-radius:4px;padding:0 4px}
+.warning{background:#fff4d9;padding:12px 14px;border-radius:10px}
+small{color:#52677c}footer small{color:#d5e7fa}
+@media(max-width:520px){.big{font-size:21px}nav a{padding:8px}}
+</style>
 </head>
-
 <body>
-    <header><strong>⚡ Smart Energy Monitoring</strong><br>USER MANUAL</header>
-    <main>
-        <section class="hero">
-            <h1>คู่มือการใช้งาน</h1>
-            <p>ระบบวิเคราะห์การใช้พลังงานไฟฟ้า 3 เฟส<br>แผนกซักฟอก โรงพยาบาลเสนางคนิคม</p>
-        </section>
-        <h2>หัวข้อคู่มือ</h2>
-        <details open>
-            <summary>01 · แนะนำระบบ</summary>
-            <p>ระบบตรวจวัดพลังงานไฟฟ้า 3 เฟส แสดงข้อมูลแบบ Real-time และแจ้งเตือนความผิดปกติผ่าน LINE OA
-                ข้อมูลครอบคลุมเฉพาะจุดที่ติดตั้งชุดตรวจวัด ไม่ใช่พลังงานรวมทั้งแผนก</p>
-        </details>
-        <details>
-            <summary>02 · ส่วนประกอบของระบบ</summary>
-            <p>CT Sensor ใช้ตรวจวัดกระแสไฟฟ้า Power Meter ใช้ตรวจวัดค่าทางไฟฟ้า PLC FX3U ใช้ประมวลผลสถานะ และ Raspberry
-                Pi 4 ใช้ประมวลผลและแสดงข้อมูลตามการออกแบบโครงการ</p>
-        </details>
-        <details>
-            <summary>03 · ขั้นตอนการใช้งาน</summary>
-            <p>เปิด LINE OA เลือก Dashboard ตรวจสอบเวลาที่ข้อมูลอัปเดตล่าสุด หากข้อมูลไม่อัปเดตให้แจ้งผู้ดูแลระบบ
-                ไม่เปิดตู้ควบคุมไฟฟ้าด้วยตนเอง</p>
-        </details>
-        <details>
-            <summary>04 · การใช้งาน Dashboard</summary>
-            <p>เลือกดูข้อมูลเฟส L1, L2 และ L3 ตรวจสอบแรงดัน กระแส และกำลังไฟฟ้าตามค่าที่ระบบแสดง หากข้อมูลขาดหายหรือเก่า
-                ไม่ควรสรุปว่าระบบไฟฟ้าปกติ</p>
-        </details>
-        <details>
-            <summary>05 · ความหมายค่าทางไฟฟ้า</summary>
-            <table>
-                <tr>
-                    <th>หน่วย</th>
-                    <th>ความหมาย</th>
-                </tr>
-                <tr>
-                    <td>V</td>
-                    <td>แรงดันไฟฟ้า</td>
-                </tr>
-                <tr>
-                    <td>A</td>
-                    <td>กระแสไฟฟ้า</td>
-                </tr>
-                <tr>
-                    <td>W</td>
-                    <td>กำลังไฟฟ้า</td>
-                </tr>
-                <tr>
-                    <td>kWh</td>
-                    <td>พลังงานไฟฟ้า</td>
-                </tr>
-                <tr>
-                    <td>Hz</td>
-                    <td>ความถี่ไฟฟ้า</td>
-                </tr>
-                <tr>
-                    <td>PF</td>
-                    <td>ตัวประกอบกำลังไฟฟ้า</td>
-                </tr>
-            </table>
-        </details>
-        <details>
-            <summary>06 · ระบบแจ้งเตือน</summary>
-            <p>ไฟตก: แรงดันต่ำกว่าเกณฑ์ที่ตั้งไว้<br>ไฟเกิน: แรงดันสูงกว่าเกณฑ์ที่ตั้งไว้<br>ไฟขาดเฟส:
-                ตรวจพบเงื่อนไขการสูญเสียเฟสตามที่ระบบกำหนด</p>
-            <p class="warning">เมื่อได้รับแจ้งเตือน ให้แจ้งช่างไฟฟ้าผู้รับผิดชอบ ไม่แก้ไขวงจรไฟฟ้าด้วยตนเอง</p>
-        </details>
-        <details>
-            <summary>07 · การใช้งาน LINE OA</summary>
-            <p>Dashboard: เปิดหน้าข้อมูล<br>สถานะระบบไฟฟ้า: ตรวจสอบสถานะล่าสุด<br>คู่มือการใช้งาน:
-                เปิดเว็บไซต์นี้<br>ประวัติการแจ้งเตือน: ดูเหตุการณ์ที่บันทึกไว้เมื่อระบบส่วนนี้เปิดใช้งานแล้ว</p>
-        </details>
-        <details>
-            <summary>08 · ข้อควรระวัง</summary>
-            <p>ห้ามเปิดตู้ไฟหรือสัมผัสสายไฟโดยไม่ได้รับอนุญาต ระบบตรวจวัดไม่ใช่อุปกรณ์ป้องกันไฟฟ้าทดแทนเบรกเกอร์
-                หากเกิดเหตุผิดปกติให้ปฏิบัติตามขั้นตอนความปลอดภัยของโรงพยาบาล</p>
-        </details><small>คู่มือฉบับต้นแบบ — ควรตรวจสอบรายละเอียดกับระบบจริงก่อนเผยแพร่</small>
-    </main>
-    <footer>Smart Energy Monitoring<br><small>โรงพยาบาลเสนางคนิคม</small></footer>
-</body>
+<header><strong>⚡ Smart Energy Monitoring</strong><br>คู่มือการใช้งาน · แผนกซักฟอก โรงพยาบาลเสนางคนิคม</header>
+<nav><a href="#dash">Dashboard</a><a href="#line">LINE OA</a><a href="#alert">เมื่อแจ้งเตือน</a><a href="#fix">แก้ปัญหา</a><a href="#manual">คู่มือ</a></nav>
+<main>
+<p class="warning">หน้าจำลองเพื่อออกแบบ UI — ตัวเลขและข้อความแจ้งเตือนทั้งหมดเป็นข้อมูลสมมติ ไม่ได้เชื่อมต่อระบบจริง</p>
 
+<section id="dash">
+<h2>Dashboard (จำลอง)</h2>
+<div class="btns" id="btns">
+<button data-s="normal">ปกติ</button><button data-s="low">ไฟตก</button><button data-s="high">ไฟเกิน</button><button data-s="loss">ไฟขาดเฟส</button><button data-s="stale">ข้อมูลไม่อัปเดต</button>
+</div>
+<div id="view">
+<div id="status" aria-live="polite"></div>
+<div class="grid" id="phases"></div>
+<p><small id="meta"></small></p>
+</div>
+<p><small>ค่าที่แสดงมาจากจุดที่ติดตั้งชุดตรวจวัดเท่านั้น ไม่ใช่พลังงานรวมทั้งแผนก</small></p>
+</section>
+
+<section id="line">
+<h2>ตัวอย่างใน LINE OA</h2>
+<div class="chat">
+<div class="msg" id="msg"></div>
+<div class="menu"><a href="#dash">📊 Dashboard</a><a href="#dash">🔌 สถานะระบบ</a><a href="#manual">📖 คู่มือ</a><a href="#line">🕘 ประวัติ (รอเปิดใช้)</a></div>
+</div>
+</section>
+
+<section id="alert">
+<h2>เมื่อได้รับการแจ้งเตือน</h2>
+<div class="scroll"><table>
+<tr><th>เหตุการณ์</th><th>ความหมาย</th><th>สิ่งที่ต้องทำ</th></tr>
+<tr><td>ไฟตก</td><td>แรงดันต่ำกว่า <span class="fill">[___] V</span></td><td>ไม่เริ่มเครื่องรอบใหม่ แล้วแจ้งช่างไฟฟ้า</td></tr>
+<tr><td>ไฟเกิน</td><td>แรงดันสูงกว่า <span class="fill">[___] V</span></td><td>แจ้งช่างไฟฟ้าทันที หยุดใช้เครื่องตามขั้นตอนของหน่วยงาน</td></tr>
+<tr><td>ไฟขาดเฟส</td><td>เฟส L1, L2 หรือ L3 หายไป</td><td>หยุดเครื่องด้วยปุ่มหยุดตามปกติหากทำได้อย่างปลอดภัย แล้วแจ้งช่างไฟฟ้าทันที</td></tr>
+</table></div>
+<p class="warning"><b>พบควัน กลิ่นไหม้ หรือประกายไฟ:</b> ออกห่างจากบริเวณนั้น อย่าสัมผัสตู้ไฟ แจ้งช่างไฟฟ้า และปฏิบัติตามแผนอัคคีภัยของโรงพยาบาล</p>
+<div class="card">📞 ช่างไฟฟ้า: <span class="fill">[ชื่อ / เบอร์]</span><br>💻 ผู้ดูแลระบบ: <span class="fill">[ชื่อ / เบอร์]</span></div>
+</section>
+
+<section id="fix">
+<h2>แก้ปัญหาเบื้องต้น</h2>
+<details><summary>ข้อมูลไม่อัปเดต</summary>ตรวจอินเทอร์เน็ตของโทรศัพท์และเวลาอัปเดตล่าสุด หากเกิน <span class="fill">[___] นาที</span> ให้แจ้งผู้ดูแลระบบ และอย่าสรุปว่าระบบไฟฟ้าปกติ</details>
+<details><summary>เปิด Dashboard ไม่ได้</summary>ปิดแล้วเปิดใหม่จาก LINE OA หากยังไม่ได้ให้แจ้งผู้ดูแลระบบ</details>
+<details><summary>ไม่ได้รับการแจ้งเตือน</summary>ตรวจการตั้งค่าแจ้งเตือนของ LINE และดูว่าบล็อก OA อยู่หรือไม่ แล้วแจ้งผู้ดูแลระบบ</details>
+</section>
+
+<section id="manual">
+<h2>หัวข้อคู่มือ</h2>
+<details open><summary>01 · แนะนำระบบ</summary>ระบบตรวจวัดพลังงานไฟฟ้า 3 เฟส แสดงข้อมูลแบบ Real-time และแจ้งเตือนความผิดปกติผ่าน LINE OA</details>
+<details><summary>02 · ส่วนประกอบของระบบ</summary>CT Sensor วัดกระแส · Power Meter วัดค่าทางไฟฟ้า · PLC FX3U ประมวลผลสถานะ · Raspberry Pi 4 ประมวลผลและแสดงข้อมูล</details>
+<details><summary>03 · ขั้นตอนการใช้งาน</summary><ol><li>เปิด LINE OA</li><li>เลือก Dashboard</li><li>ดูเวลาอัปเดตล่าสุด</li><li>ดูแถบสถานะและค่าแต่ละเฟส</li></ol></details>
+<details><summary>04 · ความหมายค่าทางไฟฟ้า</summary><table>
+<tr><th>หน่วย</th><th>ความหมาย</th></tr><tr><td>V</td><td>แรงดันไฟฟ้า</td></tr><tr><td>A</td><td>กระแสไฟฟ้า</td></tr><tr><td>W</td><td>กำลังไฟฟ้า (ที่ใช้อยู่ขณะนั้น)</td></tr><tr><td>kWh</td><td>พลังงานไฟฟ้าสะสม</td></tr><tr><td>Hz</td><td>ความถี่ไฟฟ้า</td></tr><tr><td>PF</td><td>ตัวประกอบกำลังไฟฟ้า</td></tr></table></details>
+<details><summary>05 · ข้อควรระวัง</summary>ห้ามเปิดตู้ไฟหรือสัมผัสสายไฟโดยไม่ได้รับอนุญาต ระบบตรวจวัดไม่ใช่อุปกรณ์ป้องกันไฟฟ้าทดแทนเบรกเกอร์ หากเกิดเหตุผิดปกติให้ปฏิบัติตามขั้นตอนความปลอดภัยของโรงพยาบาล</details>
+<p><small>คู่มือฉบับต้นแบบ — เวอร์ชัน <span class="fill">[__]</span> · ปรับปรุง <span class="fill">[วันที่]</span> · ผู้จัดทำ <span class="fill">[ชื่อ]</span></small></p>
+</section>
+</main>
+<footer>Smart Energy Monitoring<br><small>โรงพยาบาลเสนางคนิคม</small></footer>
+<script>
+const S={
+ normal:{c:'ok',t:'✅ สถานะปกติ',v:[229,231,228],a:[12.4,11.8,12.1]},
+ low:{c:'warn',t:'⚠️ ไฟตกที่เฟส L2',v:[228,188,229],a:[12.4,13.9,12.0],bad:1},
+ high:{c:'bad',t:'🔺 ไฟเกินที่เฟส L1',v:[254,231,230],a:[12.9,11.8,12.1],bad:0},
+ loss:{c:'bad',t:'⛔ ไฟขาดเฟส L3',v:[229,230,0],a:[14.2,14.0,0],bad:2},
+ stale:{c:'old',t:'❔ ไม่ทราบสถานะ — ข้อมูลไม่อัปเดต',v:[229,231,228],a:[12.4,11.8,12.1]}
+};
+function show(k){
+ const s=S[k],time=k==='stale'?'16:20':'16:55';
+ const st=document.getElementById('status');st.className=s.c;st.textContent=s.t;
+ document.getElementById('view').className=k==='stale'?'stale':'';
+ document.getElementById('phases').innerHTML=s.v.map((v,i)=>`<div class="card${s.bad===i?' alert':''}">L${i+1}<span class="big">${v} V</span>${s.a[i].toFixed(1)} A<br>${(v*s.a[i]*0.85/1000).toFixed(2)} kW</div>`).join('');
+ document.getElementById('meta').textContent=`อัปเดตล่าสุด ${time} น. · 50.0 Hz · PF 0.85 (ข้อมูลสมมติ)`;
+ document.getElementById('msg').textContent=k==='normal'?`${s.t}\nเวลา ${time} น.`:`${s.t}\nจุดวัด: แผนกซักฟอก\nข้อมูลล่าสุด: ${time} น.\n👉 แจ้ง${k==='stale'?'ผู้ดูแลระบบ':'ช่างไฟฟ้า ห้ามแก้ไขวงจรเอง'}`;
+ document.querySelectorAll('#btns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+}
+document.getElementById('btns').onclick=e=>{if(e.target.dataset.s)show(e.target.dataset.s)};
+show('normal');
+</script>
+</body>
 </html>
